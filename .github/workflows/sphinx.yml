@@ -22,9 +22,10 @@ jobs:
       with:
         python-version: '3.12'
 
-    - name: Автогенерирование литературы
+    - name: Проверка и автогенерирование литературы
       run: |
         pip install -r docs/requirements.txt
+        python tables/library.py validate
         python tables/create_table.py
 
     - name: Сборка и деплой

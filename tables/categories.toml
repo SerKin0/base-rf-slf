@@ -1,0 +1,39 @@
+[laboratory]
+note = "Методички по лабораторным"
+course = "laboratory"
+
+[physics]
+note = "Физика"
+course = "physics"
+
+[vector_and_tensor_analysis]
+note = "Векторный и тензорный анализ"
+course = "vector_and_tensor_analysis"
+
+[electrodynamics]
+note = "Электродинамика"
+course = "electrodynamics"
+
+[information_theory_and_coding]
+note = "Теория информации и кодирования"
+course = "information_theory_and_coding"
+
+[theory_of_electric_circuits]
+note = "Теория электрических цепей"
+course = "theory_of_electric_circuits"
+
+[unsorted]
+note = "Разное"
+course = ""
+
+[atomic_physics]
+note = "Атомная физика"
+course = "atomic_physics"
+
+[philosophy]
+note = "Философия"
+course = "philosophy"
+
+[fundamentals_of_oscillation_theory]
+note = "Основы теории колебаний"
+course = "fundamentals_of_oscillation_theory"

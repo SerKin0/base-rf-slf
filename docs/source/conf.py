@@ -4,8 +4,8 @@ import sys
 from datetime import datetime
 
 # ---------------------------- Основные настройки ---------------------------- #
-release = "0.0.1"
-version = "0.2.10"
+version = "1.0.0" + datetime.now().strftime("%Y.%m.%d-%H.%M.%S")
+release = version
 version_site = version
 
 author = "SerKin0"
