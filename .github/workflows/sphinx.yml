@@ -3,35 +3,57 @@ name: Deploy Sphinx documentation to Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  pages:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Проверка
+      uses: actions/checkout@v7
+
+    - name: Установка Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: docs/requirements.txt
+
+    - name: Установка зависимостей
+      run: pip install -r docs/requirements.txt
+
+    - name: Проверка и автогенерирование литературы
+      run: |
+        python tables/library.py validate
+        python tables/create_table.py
+
+    - name: Сборка документации
+      run: sphinx-build -b html docs/source docs/build/html
+
+    - name: Настройка Pages
+      uses: actions/configure-pages@v6
+
+    - name: Загрузка артефакта
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: docs/build/html
+
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
-    - name: Проверка
-      uses: actions/checkout@v4
-
-    - name: Установка Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
-
-    - name: Проверка и автогенерирование литературы
-      run: |
-        pip install -r docs/requirements.txt
-        python tables/library.py validate
-        python tables/create_table.py
-
-    - name: Сборка и деплой
+    - name: Публикация на GitHub Pages
       id: deployment
-      uses: sphinx-notes/pages@v3
-      with:
-        requirements_path: docs/requirements.txt
-        documentation_path: docs/source
-        publish: true
+      uses: actions/deploy-pages@v5
