@@ -10,7 +10,7 @@
 - [<i class="fa-brands fa-telegram"></i> Телеграм](https://t.me/SerKin0)
 - [<i class="fa-brands fa-github"></i> GitHub](https://github.com/SerKin0)
 
-Облако с файлами: [`Диск`](https://cloud.mail.ru/public/aMoL/gNubhXygz)
+Облако с файлами: [`Диск`](https://drive.google.com/drive/folders/1cdKQVbkvXmcDNZ8leBg5C5lDPDJLuGRo)
 
 ## Содержание
 
